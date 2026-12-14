@@ -1,0 +1,30 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Prototype data model: patients/{patientId} stores exactly these fields.
+    function signedIn() { return request.auth != null; }
+    function validPatient(data, documentId) {
+      return data.keys().hasOnly(['patientId','fullName','gender','age','phone','ward','admitted'])
+        && data.keys().hasAll(['patientId','fullName','gender','age','phone','ward','admitted'])
+        && data.patientId is string && data.patientId == documentId && data.patientId.matches('^P[0-9]{4}$')
+        && data.fullName is string && data.fullName.size() >= 3 && data.fullName.size() <= 100
+        && data.gender is string && data.gender in ['Female','Male']
+        && data.age is int && data.age >= 0 && data.age <= 120
+        && data.phone is string && data.phone.matches('^(07|01)[0-9]{8}$')
+        && data.ward is string && data.ward in ['Outpatient','Maternity','Paediatrics','Surgical']
+        && data.admitted is bool;
+    }
+    match /patients/{patientId} {
+      allow read: if signedIn();
+      allow create: if signedIn() && validPatient(request.resource.data, patientId);
+      allow update: if signedIn() && validPatient(request.resource.data, patientId) && request.resource.data.patientId == resource.data.patientId;
+      allow delete: if signedIn();
+    }
+    // Original assignment question: year must be an integer from 1 to 6.
+    match /students/{studentId} {
+      allow read: if signedIn();
+      allow create, update: if signedIn() && request.resource.data.year is int && request.resource.data.year >= 1 && request.resource.data.year <= 6;
+      allow delete: if signedIn();
+    }
+  }
+}

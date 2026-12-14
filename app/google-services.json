@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "1086983905655",
+    "project_id": "clinic-c026-01-0761-2024",
+    "storage_bucket": "clinic-c026-01-0761-2024.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1086983905655:android:8a76c1ba9cc489db0d8172",
+        "android_client_info": {
+          "package_name": "com.joyline.afyaboraclinic"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1086983905655-3pk413gbef6re94m4u9uvsv5ttmr0tdq.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDkJ4LxQJyLbX8XaGFwU6RW4-nxPoaksWM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1086983905655-3pk413gbef6re94m4u9uvsv5ttmr0tdq.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
